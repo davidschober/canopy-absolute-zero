@@ -1,4 +1,5 @@
 import {Meta, Stylesheet} from "@nulib/canopy/head";
+import {withBasePath} from "@nulib/canopy/base-path";
 import {CanopyHeader, CanopyFooter} from "@nulib/canopy/ui";
 
 export function Head() {
@@ -6,6 +7,15 @@ export function Head() {
     <>
       <Meta />
       <Stylesheet />
+      {/* Client-side IIIF rendering: a Service Worker renders image tiles in
+          WebAssembly from each image's pyramidal TIFF (rust-iiif client).
+          data-reload: Clover starts immediately, so reload once on a first visit
+          when the worker takes over. */}
+      <script
+        src={withBasePath("/iiif-wasm/register.js")}
+        data-sw={withBasePath("/iiif-sw.js")}
+        data-reload=""
+      />
     </>
   );
 }

@@ -3,6 +3,8 @@ node_modules/
 
 # canopy specific
 site/
+# iiif-wasm browser client, fetched at build time (see app/scripts/fetch-iiif-wasm.mjs)
+assets/iiif-wasm/
 .template-build/
 .template-i18n-build/
 .template-preview/
