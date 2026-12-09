@@ -1,7 +1,7 @@
 // Fetch the iiif-wasm browser client (Service Worker + WebAssembly) into
 // assets/iiif-wasm/, which Canopy copies verbatim into site/.
 //
-// The client is released by https://github.com/davidschober/rust-iiif. The
+// The client is released by https://github.com/davidschober/iiif-sw. The
 // version and its SHA-256 are pinned in package.json under "iiifWasm"; a
 // download that doesn't match the pin is refused. Runs automatically before
 // `npm run build` and `npm run dev`.
@@ -23,7 +23,7 @@ const pin = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).iiifWas
 const url =
   process.env.IIIF_WASM_CLIENT ||
   pin.url ||
-  `https://github.com/davidschober/rust-iiif/releases/download/client-v${pin.version}/iiif-wasm-client-${pin.version}.tar.gz`;
+  `https://github.com/davidschober/iiif-sw/releases/download/v${pin.version}/iiif-sw-${pin.version}.tar.gz`;
 const local = !!process.env.IIIF_WASM_CLIENT;
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

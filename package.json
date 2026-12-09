@@ -27,7 +27,7 @@
     "react-dom": "^19.0.0"
   },
   "iiifWasm": {
-    "version": "0.2.0",
-    "sha256": "07073e1b2ef132abad502e09fed75b0320d2a60f34422f3643544fd63c455701"
+    "version": "0.2.1",
+    "sha256": "8b6b354662334a664e1463b40cbfba3eb983bd7e485cc870468652b19ff89ec5"
   }
 }
